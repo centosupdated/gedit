@@ -25,8 +25,8 @@ Summary:	Text editor for the GNOME desktop
 Name:		gedit
 Epoch:		2
 Version:	3.8.3
-Release:	3%{?dist}
-License:	GPLv2+ and GFDL
+Release:	6%{?dist}
+License:	GPLv2+ and CC-BY-SA
 Group:		Applications/Editors
 #VCS: git:git://git.gnome.org/gedit
 Source0:	http://download.gnome.org/sources/gedit/3.8/gedit-%{version}.tar.xz
@@ -229,6 +229,16 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null || :
 %endif
 
 %changelog
+* Thu Jan 30 2014 Ray Strode <rstrode@redhat.com> - 2:3.8.3-6
+- Update License field to reflect documentation change
+  Resolves: #1059847
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 2:3.8.3-5
+- Mass rebuild 2014-01-24
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 2:3.8.3-4
+- Mass rebuild 2013-12-27
+
 * Fri Oct 18 2013 Ray Strode <rstrode@redhat.com> - 2:3.8.3-3
 - Add patch from Matej Cepl to reenable gedit plugins
   Resolves: #1016757
