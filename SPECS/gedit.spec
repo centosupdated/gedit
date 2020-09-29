@@ -20,7 +20,7 @@
 Name:		gedit
 Epoch:		2
 Version:	3.28.1
-Release:	1%{?dist}
+Release:	3%{?dist}
 Summary:	Text editor for the GNOME desktop
 
 License:	GPLv2+ and GFDL
@@ -31,6 +31,9 @@ Source1:        ja.po
 # https://bugzilla.redhat.com/show_bug.cgi?id=1016757
 Patch4: gedit-disable-python3.patch
 
+Patch10001: 0001-open-document-selector-Properly-remove-idle.patch
+
+BuildRequires: git
 BuildRequires: gnome-common
 BuildRequires: pkgconfig(glib-2.0) >= %{glib2_version}
 BuildRequires: pkgconfig(gobject-introspection-1.0)
@@ -97,9 +100,7 @@ to gedit.
 Install gedit-devel if you want to write plugins for gedit.
 
 %prep
-%setup -q
-
-%patch4 -p1 -b .disable-python
+%autosetup -S git
 
 autoreconf -i -f
 intltoolize -f
@@ -212,6 +213,10 @@ glib-compile-schemas %{_datadir}/glib-2.0/schemas >&/dev/null || :
 %{_datadir}/vala/
 
 %changelog
+* Wed May 06 2020 Ray Strode <rstrode@redhat.com> - 2:3.28.1-3
+- crash fix
+  Resolves: #1766191
+
 * Tue Jun 05 2018 Ray Strode <rstrode@redhat.com> - 2:3.28.1-1
 - Update to 3.28.1
   Resolves: #1567311
